@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Play } from 'lucide-react';
 import { StudioShell } from './StudioShell';
+import { safeParseJsonResponse } from '../../lib/api-client';
 
 interface TranscriptSeg {
   id?: string;
@@ -54,7 +55,13 @@ export function AudioStudioClient() {
 
   useEffect(() => {
     fetch('/api/reference?pageSize=6')
-      .then((r) => r.json())
+      .then((r) => safeParseJsonResponse<{
+        transcript?: { segments?: TranscriptSeg[] };
+        sfxEvents?: SfxEvent[];
+        scenes?: MacroScene[];
+        voiceTimeline?: Record<string, unknown>;
+        musicTimeline?: Record<string, unknown>;
+      }>(r))
       .then((json) => {
         setTranscript(json.transcript?.segments ?? []);
         setSfxEvents(json.sfxEvents ?? []);

@@ -5,6 +5,11 @@ import Link from 'next/link';
 import { CheckCircle2, Film, Lock } from 'lucide-react';
 import type { ProjectRecord } from '../../packages/shared-types/src/types';
 import { ONE_MINUTE_PROJECT_ID } from '../../lib/one-min-seed';
+import {
+  pollRenderJob,
+  safeParseJsonResponse,
+  type ClientRenderJob,
+} from '../../lib/api-client';
 import { StudioShell } from './StudioShell';
 import { FullVideoComparisonPanel } from './FullVideoComparisonPanel';
 
@@ -40,10 +45,12 @@ export function RenderAndQaClient({
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const [renderStatusLabel, setRenderStatusLabel] = useState<string | null>(null);
+
   const refresh = async () => {
     const [pRes, rRes] = await Promise.all([
-      fetch('/api/projects').then((r) => r.json()),
-      fetch('/api/reports').then((r) => r.json()),
+      fetch('/api/projects').then((r) => safeParseJsonResponse<{ projects?: ProjectRecord[] }>(r)),
+      fetch('/api/reports').then((r) => safeParseJsonResponse<{ qcReports?: QcReportItem[]; artifacts?: ReportArtifact[] }>(r)),
     ]);
     setProjects(pRes.projects ?? []);
     setQcReports(rRes.qcReports ?? []);
@@ -57,8 +64,8 @@ export function RenderAndQaClient({
   useEffect(() => {
     let active = true;
     Promise.all([
-      fetch('/api/projects').then((r) => r.json()),
-      fetch('/api/reports').then((r) => r.json()),
+      fetch('/api/projects').then((r) => safeParseJsonResponse<{ projects?: ProjectRecord[] }>(r)),
+      fetch('/api/reports').then((r) => safeParseJsonResponse<{ qcReports?: QcReportItem[]; artifacts?: ReportArtifact[] }>(r)),
     ])
       .then(([pRes, rRes]) => {
         if (!active) return;
@@ -78,18 +85,41 @@ export function RenderAndQaClient({
 
   async function triggerRender(projectId: string) {
     setRenderingId(projectId);
+    setRenderStatusLabel('Starting render job…');
     setError(null);
     setMessage(null);
     try {
-      const res = await fetch(`/api/projects/${projectId}/render`, { method: 'POST' });
-      const json = await res.json();
+      const res = await fetch(`/api/projects/${projectId}/render`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ async: true }),
+      });
+      const json = await safeParseJsonResponse<{
+        error?: string;
+        async?: boolean;
+        job?: ClientRenderJob<{ videoUrl?: string; probe?: { duration?: number } }>;
+        videoUrl?: string;
+        probe?: { duration?: number };
+      }>(res);
       if (!res.ok) throw new Error(json.error ?? 'Render blocked or failed');
-      setMessage(`Rendered ${json.videoUrl} (${json.probe?.duration?.toFixed(2)}s, 1280×720)`);
+
+      let finalOut: { videoUrl?: string; probe?: { duration?: number } } = json;
+      if (json.async && json.job) {
+        setRenderStatusLabel(`${json.job.progressPct}% — ${json.job.stageLabel}`);
+        const finished = await pollRenderJob<{ videoUrl?: string; probe?: { duration?: number } }>({
+          statusUrl: `/api/projects/${projectId}/render?jobId=${encodeURIComponent(json.job.jobId)}`,
+          onProgress: (j) => setRenderStatusLabel(`${j.progressPct}% — ${j.stageLabel}`),
+        });
+        finalOut = finished.result ?? {};
+      }
+
+      setMessage(`Rendered ${finalOut.videoUrl} (${finalOut.probe?.duration?.toFixed(2)}s, 1280×720)`);
       await refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Render error');
     } finally {
       setRenderingId(null);
+      setRenderStatusLabel(null);
     }
   }
 
@@ -109,6 +139,11 @@ export function RenderAndQaClient({
 
   return (
     <StudioShell title={titleMap[mode]} subtitle={subtitleMap[mode]}>
+      {renderStatusLabel && (
+        <div role="status" className="mb-5 p-4 bg-blue-50 border border-blue-200 rounded-lg text-xs text-slate-800 font-medium">
+          {renderStatusLabel}
+        </div>
+      )}
       {error && (
         <div role="alert" className="mb-5 p-4 bg-red-50 border border-red-200 rounded-lg text-xs text-red-800">
           {error}
@@ -124,9 +159,7 @@ export function RenderAndQaClient({
         <div className="space-y-6">
           <FullVideoComparisonPanel
             reconstructedUrl={
-              projects.length > 0
-                ? (projects.find((p) => p.projectId === ONE_MINUTE_PROJECT_ID)?.finalVideoPath ?? null)
-                : undefined
+              projects.find((p) => p.projectId === ONE_MINUTE_PROJECT_ID)?.finalVideoPath ?? undefined
             }
             onRendered={refresh}
           />

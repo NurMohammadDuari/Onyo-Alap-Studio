@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Download, Search } from 'lucide-react';
 import { StudioShell } from './StudioShell';
+import { safeParseJsonResponse } from '../../lib/api-client';
 
 interface FrameItem {
   frameNumber: number;
@@ -11,6 +12,16 @@ interface FrameItem {
   timestampSeconds: number;
   sceneId: string;
   shotId: string;
+  sceneLabel?: string;
+  cameraMovement?: string;
+  lightingMood?: string;
+  dofProfile?: string;
+  props?: string[];
+  characters?: string[];
+  meanY?: number;
+  stdevY?: number;
+  motionMagnitude?: number;
+  isStaticHold?: boolean;
   analysisStatus: string;
   verificationStatus: string;
   telemetryComplete: boolean;
@@ -40,6 +51,9 @@ interface SceneItem {
   duration?: number;
   purpose?: string;
   visualStyle?: string;
+  shotCount?: number;
+  props?: string[];
+  characters?: string[];
 }
 
 interface ShotItem {
@@ -52,6 +66,16 @@ interface ShotItem {
   lastFrame: number;
   transitionIn: string;
   scdetScore: number;
+  sceneCluster?: string;
+  sceneLabel?: string;
+  environmentType?: string;
+  cameraMovement?: string;
+  lightingMood?: string;
+  dofProfile?: string;
+  characters?: string[];
+  props?: string[];
+  visualBeats?: string[];
+  thumbnailUrl?: string | null;
 }
 
 interface ReferencePayload {
@@ -131,7 +155,7 @@ export function ReferenceAnalyzerClient({ defaultTab = 'overview' }: { defaultTa
   useEffect(() => {
     let active = true;
     fetch(`/api/reference?${buildParams()}`)
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => (res.ok ? safeParseJsonResponse<ReferencePayload>(res) : null))
       .then((json: ReferencePayload | null) => {
         if (active && json) setData(json);
       })
@@ -150,14 +174,18 @@ export function ReferenceAnalyzerClient({ defaultTab = 'overview' }: { defaultTa
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ batchSize: 150 }),
       });
-      const json = await res.json();
+      const json = await safeParseJsonResponse<{
+        error?: string;
+        extractedCount: number;
+        expectedCount: number;
+      }>(res);
       if (!res.ok) throw new Error(json.error ?? 'Batch extraction failed');
       setExtractStatus(
         `Extracted up to frame ${json.extractedCount.toLocaleString()} / ${json.expectedCount.toLocaleString()} lossless PNGs.`
       );
       const refreshRes = await fetch(`/api/reference?${buildParams()}`);
       if (refreshRes.ok) {
-        setData(await refreshRes.json());
+        setData(await safeParseJsonResponse<ReferencePayload>(refreshRes));
       }
     } catch (err) {
       setExtractStatus(err instanceof Error ? err.message : 'Batch extraction error');
@@ -320,7 +348,8 @@ export function ReferenceAnalyzerClient({ defaultTab = 'overview' }: { defaultTa
                     <thead>
                       <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
                         <th className="py-2.5 px-5">Scene ID</th>
-                        <th className="py-2.5 px-4">Title</th>
+                        <th className="py-2.5 px-4">Title &amp; Environment</th>
+                        <th className="py-2.5 px-4 text-right">Shots</th>
                         <th className="py-2.5 px-4 text-right">Start</th>
                         <th className="py-2.5 px-4 text-right">End</th>
                         <th className="py-2.5 px-4 text-right">Duration</th>
@@ -334,18 +363,26 @@ export function ReferenceAnalyzerClient({ defaultTab = 'overview' }: { defaultTa
                         const sDur = Number(sc.duration ?? Math.max(0, sEnd - sStart));
                         return (
                           <tr key={sc.sceneId} className="hover:bg-slate-50">
-                            <td className="py-2.5 px-5 font-mono text-xs text-slate-700">{sc.sceneId}</td>
-                            <td className="py-2.5 px-4 font-medium text-slate-900">{sc.title}</td>
-                            <td className="py-2.5 px-4 text-right font-mono tabular-nums text-xs text-slate-600">
+                            <td className="py-2.5 px-5 font-mono text-xs text-slate-700 align-top">{sc.sceneId}</td>
+                            <td className="py-2.5 px-4 align-top">
+                              <div className="font-medium text-slate-900">{sc.title}</div>
+                              {sc.purpose && (
+                                <div className="text-xs text-slate-500 mt-0.5">{sc.purpose}</div>
+                              )}
+                            </td>
+                            <td className="py-2.5 px-4 text-right font-mono tabular-nums text-xs text-slate-700 align-top">
+                              {sc.shotCount ?? '—'}
+                            </td>
+                            <td className="py-2.5 px-4 text-right font-mono tabular-nums text-xs text-slate-600 align-top">
                               {sStart.toFixed(1)}s
                             </td>
-                            <td className="py-2.5 px-4 text-right font-mono tabular-nums text-xs text-slate-600">
+                            <td className="py-2.5 px-4 text-right font-mono tabular-nums text-xs text-slate-600 align-top">
                               {sEnd.toFixed(1)}s
                             </td>
-                            <td className="py-2.5 px-4 text-right font-mono tabular-nums text-xs text-slate-700">
+                            <td className="py-2.5 px-4 text-right font-mono tabular-nums text-xs text-slate-700 align-top">
                               {sDur.toFixed(1)}s
                             </td>
-                            <td className="py-2.5 px-5 text-right">
+                            <td className="py-2.5 px-5 text-right align-top">
                               <button
                                 type="button"
                                 onClick={() => {
@@ -377,7 +414,7 @@ export function ReferenceAnalyzerClient({ defaultTab = 'overview' }: { defaultTa
                     type="search"
                     value={shotQuery}
                     onChange={(e) => setShotQuery(e.target.value)}
-                    placeholder="Filter 97 sub-shots by ID (SHOT_012) or transition (hard_cut, fade_in)…"
+                    placeholder="Filter 97 sub-shots by ID (SHOT_012), scene, camera, lighting, prop, or character…"
                     aria-label="Search detected sub-shots"
                     className="w-full pl-9 pr-3 py-1.5 text-xs border border-slate-300 rounded-md"
                   />
@@ -391,12 +428,11 @@ export function ReferenceAnalyzerClient({ defaultTab = 'overview' }: { defaultTa
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
-                      <th className="py-2.5 px-4">Shot ID</th>
+                      <th className="py-2.5 px-4">Frame &amp; Shot</th>
+                      <th className="py-2.5 px-4">Scene &amp; Camera Spec</th>
+                      <th className="py-2.5 px-4">Characters &amp; Props</th>
                       <th className="py-2.5 px-4 text-right">Time Range</th>
-                      <th className="py-2.5 px-4 text-right">Duration</th>
-                      <th className="py-2.5 px-4 text-right">30fps Range</th>
                       <th className="py-2.5 px-4">Transition</th>
-                      <th className="py-2.5 px-4 text-right">scdet Score</th>
                       <th className="py-2.5 px-4 text-right">Inspect</th>
                     </tr>
                   </thead>
@@ -407,26 +443,69 @@ export function ReferenceAnalyzerClient({ defaultTab = 'overview' }: { defaultTa
                         if (!q) return true;
                         return (
                           s.shotId.toLowerCase().includes(q) ||
-                          s.transitionIn.toLowerCase().includes(q)
+                          s.transitionIn.toLowerCase().includes(q) ||
+                          (s.sceneLabel ?? '').toLowerCase().includes(q) ||
+                          (s.cameraMovement ?? '').toLowerCase().includes(q) ||
+                          (s.lightingMood ?? '').toLowerCase().includes(q) ||
+                          (s.characters ?? []).some((c) => c.toLowerCase().includes(q)) ||
+                          (s.props ?? []).some((p) => p.toLowerCase().includes(q))
                         );
                       })
                       .map((sh) => (
                         <tr key={sh.shotId} className="hover:bg-slate-50">
-                          <td className="py-2 px-4 font-mono font-semibold text-slate-900">{sh.shotId}</td>
-                          <td className="py-2 px-4 text-right font-mono tabular-nums text-slate-700">
-                            {sh.startSeconds.toFixed(2)}s – {sh.endSeconds.toFixed(2)}s
+                          <td className="py-2 px-4 align-top">
+                            <div className="flex items-center gap-2.5">
+                              {sh.thumbnailUrl && (
+                                <Image
+                                  src={sh.thumbnailUrl}
+                                  alt={`${sh.shotId} frame preview`}
+                                  width={72}
+                                  height={40}
+                                  referrerPolicy="no-referrer"
+                                  className="w-18 h-10 object-cover rounded border border-slate-200 shrink-0 bg-slate-100"
+                                />
+                              )}
+                              <div>
+                                <div className="font-mono font-semibold text-slate-900">{sh.shotId}</div>
+                                <div className="font-mono tabular-nums text-[11px] text-slate-500">
+                                  f{sh.firstFrame}–f{sh.lastFrame}
+                                </div>
+                              </div>
+                            </div>
                           </td>
-                          <td className="py-2 px-4 text-right font-mono tabular-nums text-slate-700">
-                            {sh.durationSeconds.toFixed(2)}s
+                          <td className="py-2 px-4 align-top max-w-xs">
+                            <div className="font-medium text-slate-900">{sh.sceneLabel ?? sh.sceneCluster ?? 'Reference Shot'}</div>
+                            {sh.cameraMovement && (
+                              <div className="text-[11px] text-slate-600 mt-0.5">{sh.cameraMovement}</div>
+                            )}
+                            {sh.dofProfile && (
+                              <div className="text-[11px] text-slate-500 mt-0.5">{sh.dofProfile}</div>
+                            )}
                           </td>
-                          <td className="py-2 px-4 text-right font-mono tabular-nums text-slate-500">
-                            f{sh.firstFrame}–f{sh.lastFrame}
+                          <td className="py-2 px-4 align-top max-w-xs">
+                            {(sh.characters ?? []).length > 0 && (
+                              <div className="text-[11px] text-slate-800">
+                                <span className="font-semibold">Cast:</span> {(sh.characters ?? []).join(', ')}
+                              </div>
+                            )}
+                            {(sh.props ?? []).length > 0 && (
+                              <div className="text-[11px] text-slate-600 mt-0.5">
+                                <span className="font-semibold">Props:</span> {(sh.props ?? []).slice(0, 3).join(', ')}
+                              </div>
+                            )}
+                            {(sh.characters ?? []).length === 0 && (sh.props ?? []).length === 0 && (
+                              <span className="text-slate-400">Title / Graphic Stage</span>
+                            )}
                           </td>
-                          <td className="py-2 px-4 font-mono text-slate-700">{sh.transitionIn}</td>
-                          <td className="py-2 px-4 text-right font-mono tabular-nums text-slate-600">
-                            {sh.scdetScore.toFixed(2)}
+                          <td className="py-2 px-4 text-right font-mono tabular-nums text-slate-700 align-top whitespace-nowrap">
+                            <div>{sh.startSeconds.toFixed(2)}s – {sh.endSeconds.toFixed(2)}s</div>
+                            <div className="text-[11px] text-slate-500">{sh.durationSeconds.toFixed(2)}s</div>
                           </td>
-                          <td className="py-2 px-4 text-right">
+                          <td className="py-2 px-4 font-mono text-slate-700 align-top">
+                            <div>{sh.transitionIn}</div>
+                            <div className="text-[11px] text-slate-500">scdet {sh.scdetScore.toFixed(1)}</div>
+                          </td>
+                          <td className="py-2 px-4 text-right align-top">
                             <button
                               type="button"
                               onClick={() => {
@@ -434,7 +513,7 @@ export function ReferenceAnalyzerClient({ defaultTab = 'overview' }: { defaultTa
                                 setPage(Math.max(1, Math.floor(sh.firstFrame / 24) + 1));
                                 setTab('frames');
                               }}
-                              className="font-semibold text-[#16339B] hover:underline"
+                              className="font-semibold text-[#16339B] hover:underline whitespace-nowrap"
                             >
                               Jump to f{sh.firstFrame}
                             </button>
@@ -559,15 +638,48 @@ export function ReferenceAnalyzerClient({ defaultTab = 'overview' }: { defaultTa
                         <dd className="font-mono tabular-nums text-slate-900">{selectedFrame.timestampSeconds.toFixed(3)}s</dd>
                         <dt className="text-slate-500">Scene / Shot</dt>
                         <dd className="font-mono text-slate-900">{selectedFrame.sceneId} / {selectedFrame.shotId}</dd>
+                        {selectedFrame.sceneLabel && (
+                          <>
+                            <dt className="text-slate-500">Chapter</dt>
+                            <dd className="text-slate-900">{selectedFrame.sceneLabel}</dd>
+                          </>
+                        )}
+                        <dt className="text-slate-500">Luma (mean / stdev)</dt>
+                        <dd className="font-mono tabular-nums text-slate-900">
+                          {(selectedFrame.meanY ?? 0).toFixed(1)} / {(selectedFrame.stdevY ?? 0).toFixed(1)}
+                        </dd>
+                        <dt className="text-slate-500">Motion / Hold</dt>
+                        <dd className="font-mono tabular-nums text-slate-900">
+                          {(selectedFrame.motionMagnitude ?? 0).toFixed(2)} · {selectedFrame.isStaticHold ? 'Static Hold' : 'Active Motion'}
+                        </dd>
                         <dt className="text-slate-500">Telemetry Record</dt>
                         <dd className="font-mono text-slate-900">{selectedFrame.telemetryComplete ? 'Complete' : 'Pending'}</dd>
                         <dt className="text-slate-500">Visual Inspection</dt>
                         <dd className="font-mono text-slate-900">{selectedFrame.vlmInspected ? 'Verified' : 'Queued'}</dd>
                       </dl>
+                      {(selectedFrame.cameraMovement || selectedFrame.lightingMood || selectedFrame.dofProfile) && (
+                        <div className="pt-3 border-t border-slate-200 space-y-1.5 text-xs text-slate-700">
+                          {selectedFrame.cameraMovement && (
+                            <p><span className="font-semibold text-slate-900">Camera:</span> {selectedFrame.cameraMovement}</p>
+                          )}
+                          {selectedFrame.lightingMood && (
+                            <p><span className="font-semibold text-slate-900">Lighting:</span> {selectedFrame.lightingMood}</p>
+                          )}
+                          {selectedFrame.dofProfile && (
+                            <p><span className="font-semibold text-slate-900">Optical DOF:</span> {selectedFrame.dofProfile}</p>
+                          )}
+                          {(selectedFrame.characters ?? []).length > 0 && (
+                            <p><span className="font-semibold text-slate-900">Characters:</span> {(selectedFrame.characters ?? []).join(', ')}</p>
+                          )}
+                          {(selectedFrame.props ?? []).length > 0 && (
+                            <p><span className="font-semibold text-slate-900">Props:</span> {(selectedFrame.props ?? []).join(', ')}</p>
+                          )}
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <p className="text-xs text-slate-500">
-                      Select any frame card on the left to inspect its 30fps index, shot assignment, and analysis state.
+                      Select any frame card on the left to inspect its 30fps index, luma &amp; motion telemetry, camera rig, lighting, and optical DOF profile.
                     </p>
                   )}
                 </aside>

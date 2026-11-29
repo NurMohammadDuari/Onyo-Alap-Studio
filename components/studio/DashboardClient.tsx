@@ -4,12 +4,16 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Lock } from 'lucide-react';
 import type { ProjectRecord } from '../../packages/shared-types/src/types';
+import { ONE_MINUTE_PROJECT_ID } from '../../lib/one-min-seed';
+import { safeParseJsonResponse } from '../../lib/api-client';
+import { FullVideoComparisonPanel } from './FullVideoComparisonPanel';
 import { StudioShell } from './StudioShell';
 
 interface ReferenceSummary {
   counts: {
     expectedFrames: number;
     extractedNativePngCount: number;
+    extracted30fpsOneMinCount?: number;
     telemetryAnalyzedCount: number;
     vlmInspectedCount: number;
     queuedVlmCount: number;
@@ -39,8 +43,8 @@ export function DashboardClient({
   useEffect(() => {
     let active = true;
     Promise.all([
-      fetch('/api/projects').then((r) => r.json()),
-      fetch('/api/reference?pageSize=6').then((r) => r.json()),
+      fetch('/api/projects').then((r) => safeParseJsonResponse<{ projects?: ProjectRecord[] }>(r)),
+      fetch('/api/reference?pageSize=6').then((r) => safeParseJsonResponse<ReferenceSummary>(r)),
     ])
       .then(([projRes, refRes]) => {
         if (!active) return;
@@ -59,6 +63,7 @@ export function DashboardClient({
   }, []);
 
   const counts = refSummary?.counts;
+  const oneMinProject = projects.find((p) => p.projectId === ONE_MINUTE_PROJECT_ID);
 
   return (
     <StudioShell
@@ -88,7 +93,9 @@ export function DashboardClient({
             {counts ? counts.telemetryAnalyzedCount.toLocaleString() : '38,829'}
           </p>
           <p className="mt-1.5 text-xs text-slate-600 font-mono tabular-nums">
-            {counts ? `${counts.extractedNativePngCount.toLocaleString()} lossless PNGs on disk` : 'Loading disk state'}
+            {counts
+              ? `${(counts.extracted30fpsOneMinCount || counts.extractedNativePngCount).toLocaleString()} lossless PNGs on disk`
+              : 'Loading disk state'}
           </p>
         </div>
 
@@ -122,6 +129,13 @@ export function DashboardClient({
           </p>
         </div>
       </section>
+
+      {/* 1-Minute Full Video Side-by-Side Comparison Studio (00:00 - 01:00) */}
+      <div className="mb-8">
+        <FullVideoComparisonPanel
+          reconstructedUrl={oneMinProject?.finalVideoPath ?? '/renders/police-ranks-1min-reconstruction_v1.mp4'}
+        />
+      </div>
 
       {/* Projects & Approval Gate Ledger */}
       <section aria-label="Production projects" className="bg-white border border-slate-200 rounded-lg mb-8">

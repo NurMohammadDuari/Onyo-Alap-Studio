@@ -9,6 +9,11 @@ import {
   ONE_MINUTE_PROJECT_ID,
   ONE_MINUTE_SCRIPT_TEXT,
 } from './one-min-seed';
+import {
+  FIVE_MINUTE_POLICE_SHOTS,
+  FIVE_MINUTE_PROJECT_ID,
+  FIVE_MINUTE_SCRIPT_TEXT,
+} from './five-min-seed';
 
 const DB_PATH = path.resolve(process.cwd(), process.env.DATABASE_PATH ?? 'database/onyo-alap.sqlite');
 
@@ -82,10 +87,24 @@ export function getDb(): DatabaseSync {
       summary_md TEXT NOT NULL,
       created_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS render_jobs (
+      job_id TEXT PRIMARY KEY,
+      job_type TEXT NOT NULL,
+      target_id TEXT NOT NULL,
+      status TEXT NOT NULL,
+      progress_pct INTEGER NOT NULL DEFAULT 0,
+      stage_label TEXT NOT NULL DEFAULT '',
+      result_json TEXT,
+      error_message TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
   `);
 
   seedInitialData(db);
   seedOneMinuteProject(db);
+  seedFiveMinuteProject(db);
   _db = db;
   return db;
 }
@@ -151,6 +170,76 @@ function seedOneMinuteProject(db: DatabaseSync) {
     'USER_APPROVED',
     JSON.stringify(ONE_MINUTE_POLICE_SHOTS),
     60.0
+  );
+}
+
+function seedFiveMinuteProject(db: DatabaseSync) {
+  const renderedOnDisk = fs.existsSync(
+    path.resolve(process.cwd(), 'public', 'renders', `${FIVE_MINUTE_PROJECT_ID}_v1.mp4`)
+  );
+  const exists = db
+    .prepare('SELECT project_id, final_video_path FROM projects WHERE project_id = ?')
+    .get(FIVE_MINUTE_PROJECT_ID) as { project_id: string; final_video_path: string | null } | undefined;
+
+  if (exists) {
+    db.prepare(
+      `UPDATE storyboard_versions SET shots_json = ?, total_duration_seconds = ?, change_summary = ? WHERE version_id = ? AND created_by = 'ai_director'`
+    ).run(
+      JSON.stringify(FIVE_MINUTE_POLICE_SHOTS),
+      300.0,
+      'Full 300.0s (00:00–05:00) 36-shot 3D + 2D Hybrid storyboard matched to ukgbxNHllMY',
+      `${FIVE_MINUTE_PROJECT_ID}_v1`
+    );
+    if (renderedOnDisk && !exists.final_video_path) {
+      db.prepare(
+        `UPDATE projects SET approval_state = 'FINAL_RENDER_AUTHORIZED', final_video_path = ? WHERE project_id = ?`
+      ).run(`/renders/${FIVE_MINUTE_PROJECT_ID}_v1.mp4`, FIVE_MINUTE_PROJECT_ID);
+    }
+    return;
+  }
+
+  const now = new Date().toISOString();
+  db.prepare(`
+    INSERT INTO projects (
+      project_id, title, language, script_text, audio_path, audio_duration_seconds,
+      has_exact_audio_sync, timing_is_estimated, discrepancies_json, approval_state,
+      current_storyboard_version, approved_version_number, approved_at, final_video_path,
+      created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(
+    FIVE_MINUTE_PROJECT_ID,
+    'Bangladesh Police Ranks — Full 5-Minute Reconstruction (00:00–05:00)',
+    'bn',
+    FIVE_MINUTE_SCRIPT_TEXT,
+    'projects/police-reference/audio/reference_5min.aac',
+    300.0,
+    1,
+    0,
+    JSON.stringify([]),
+    renderedOnDisk ? 'FINAL_RENDER_AUTHORIZED' : 'USER_APPROVED',
+    1,
+    1,
+    now,
+    renderedOnDisk ? `/renders/${FIVE_MINUTE_PROJECT_ID}_v1.mp4` : null,
+    now,
+    now
+  );
+
+  db.prepare(`
+    INSERT INTO storyboard_versions (
+      version_id, project_id, version_number, created_at, created_by,
+      change_summary, approval_state, shots_json, total_duration_seconds
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(
+    `${FIVE_MINUTE_PROJECT_ID}_v1`,
+    FIVE_MINUTE_PROJECT_ID,
+    1,
+    now,
+    'ai_director',
+    'Full 300.0s (00:00–05:00) 36-shot 3D + 2D Hybrid storyboard matched to ukgbxNHllMY',
+    'USER_APPROVED',
+    JSON.stringify(FIVE_MINUTE_POLICE_SHOTS),
+    300.0
   );
 }
 

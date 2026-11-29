@@ -29,7 +29,8 @@ test('renderShotFrameToSvg produces valid XML SVG with Bengali text and Noto San
   assert.ok(bumperSvg.includes('আলাপ'));
 });
 
-test('all 12 1-minute reconstruction shots render cleanly via PoliceOneMinScene without NaN', async () => {
+test('all 14 1-minute reconstruction shots render cleanly via PoliceOneMinScene without NaN', async () => {
+  assert.equal(ONE_MINUTE_POLICE_SHOTS.length, 14);
   for (const shot of ONE_MINUTE_POLICE_SHOTS) {
     const svg = await renderShotFrameToSvg(shot, 45, 90, 30, false);
     assert.ok(svg.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
@@ -38,10 +39,15 @@ test('all 12 1-minute reconstruction shots render cleanly via PoliceOneMinScene 
   }
   const thanaSvg = await renderShotFrameToSvg(ONE_MINUTE_POLICE_SHOTS[0], 30, 90, 30, false);
   assert.ok(thanaSvg.includes('থানা'));
-  const scaleSvg = await renderShotFrameToSvg(ONE_MINUTE_POLICE_SHOTS[6], 45, 90, 30, false);
+  const scaleSvg = await renderShotFrameToSvg(ONE_MINUTE_POLICE_SHOTS[9], 45, 90, 30, false);
   assert.ok(scaleSvg.includes('৯ম গ্রেড'));
-  const dialSvg = await renderShotFrameToSvg(ONE_MINUTE_POLICE_SHOTS[10], 45, 90, 30, false);
-  assert.ok(dialSvg.includes('চাকরির বছর'));
-  const endSvg = await renderShotFrameToSvg(ONE_MINUTE_POLICE_SHOTS[11], 75, 90, 30, false);
-  assert.ok(endSvg.includes('অন্য') && endSvg.includes('আলাপ'));
+  const dialSvg = await renderShotFrameToSvg(ONE_MINUTE_POLICE_SHOTS[12], 45, 90, 30, false);
+  assert.ok(dialSvg.includes('চাকরির বছর') && dialSvg.includes('এসপি'));
+  const endSvg = await renderShotFrameToSvg(ONE_MINUTE_POLICE_SHOTS[13], 82, 90, 30, false);
+  assert.ok(
+    endSvg.includes('চেনা') &&
+      endSvg.includes('জিনিসের') &&
+      endSvg.includes('অচেনা') &&
+      endSvg.includes('দিক')
+  );
 });

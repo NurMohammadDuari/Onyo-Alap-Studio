@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Sparkles, Upload } from 'lucide-react';
 import { StudioShell } from './StudioShell';
+import { safeParseJsonResponse } from '../../lib/api-client';
 
 const SAMPLE_SCRIPT = `[00:00:00.000 - 00:00:05.000]
 আসসালামু আলাইকুম। চেনা জিনিসের অচেনা দিক নিয়ে আমাদের আজকের অন্য আলাপের বিষয় বাংলাদেশ পুলিশের র্যাঙ্ক কাঠামো।
@@ -37,7 +38,11 @@ export function ScriptDirectorClient({ defaultEngine = 'deterministic' }: { defa
       const form = new FormData();
       form.append('audio', file);
       const res = await fetch('/api/upload/audio', { method: 'POST', body: form });
-      const json = await res.json();
+      const json = await safeParseJsonResponse<{
+        error?: string;
+        audioPath: string;
+        durationSeconds: number;
+      }>(res);
       if (!res.ok) throw new Error(json.error ?? 'Audio upload failed');
       setAudioFileInfo({
         audioPath: json.audioPath,
@@ -73,7 +78,10 @@ export function ScriptDirectorClient({ defaultEngine = 'deterministic' }: { defa
           useGemini,
         }),
       });
-      const json = await res.json();
+      const json = await safeParseJsonResponse<{
+        error?: string;
+        project: { projectId: string };
+      }>(res);
       if (!res.ok) {
         throw new Error(json.error ?? 'Failed to generate storyboard');
       }

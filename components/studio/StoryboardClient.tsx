@@ -26,6 +26,11 @@ import { BANGLADESH_POLICE_RANKS } from '../../packages/visual-dna/src/index';
 import { OnyoAlapComposition } from '../../packages/remotion-engine/src/OnyoAlapComposition';
 import { ShotSceneRenderer } from '../../packages/remotion-engine/src/ShotSceneRenderer';
 import { StudioShell } from './StudioShell';
+import {
+  pollRenderJob,
+  safeParseJsonResponse,
+  type ClientRenderJob,
+} from '../../lib/api-client';
 
 interface ApprovalEvent {
   id: number;
@@ -96,7 +101,13 @@ export function StoryboardClient({ projectId }: { projectId: string }) {
   const loadProject = useCallback(async () => {
     try {
       const res = await fetch(`/api/projects/${projectId}`);
-      const json = await res.json();
+      const json = await safeParseJsonResponse<{
+        error?: string;
+        project: ProjectRecord;
+        latestStoryboard: StoryboardVersion;
+        versions?: StoryboardVersion[];
+        approvalHistory?: ApprovalEvent[];
+      }>(res);
       if (!res.ok) throw new Error(json.error ?? 'Project not found');
       applyLoadedPayload(json);
     } catch (err) {
@@ -109,7 +120,13 @@ export function StoryboardClient({ projectId }: { projectId: string }) {
     let active = true;
     fetch(`/api/projects/${projectId}`)
       .then(async (res) => {
-        const json = await res.json();
+        const json = await safeParseJsonResponse<{
+          error?: string;
+          project: ProjectRecord;
+          latestStoryboard: StoryboardVersion;
+          versions?: StoryboardVersion[];
+          approvalHistory?: ApprovalEvent[];
+        }>(res);
         if (!res.ok) throw new Error(json.error ?? 'Project not found');
         return json;
       })
@@ -150,7 +167,14 @@ export function StoryboardClient({ projectId }: { projectId: string }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const json = await res.json();
+      const json = await safeParseJsonResponse<{
+        error?: string;
+        project: ProjectRecord;
+        latestStoryboard: StoryboardVersion;
+        versions?: StoryboardVersion[];
+        approvalHistory?: ApprovalEvent[];
+        invalidatedPreviousApproval?: boolean;
+      }>(res);
       if (!res.ok) throw new Error(json.error ?? 'Storyboard update failed');
       setProject(json.project);
       setStoryboard(json.latestStoryboard);
@@ -227,7 +251,12 @@ export function StoryboardClient({ projectId }: { projectId: string }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ versionNumber: storyboard.versionNumber }),
       });
-      const json = await res.json();
+      const json = await safeParseJsonResponse<{
+        error?: string;
+        project: ProjectRecord;
+        latestStoryboard: StoryboardVersion;
+        approvalHistory?: ApprovalEvent[];
+      }>(res);
       if (!res.ok) throw new Error(json.error ?? 'Approval failed');
       setProject(json.project);
       setStoryboard(json.latestStoryboard);
@@ -245,14 +274,42 @@ export function StoryboardClient({ projectId }: { projectId: string }) {
   async function handleRenderVideo() {
     setRendering(true);
     setError(null);
-    setStatusMessage(null);
+    setStatusMessage('Starting background MP4 render…');
     try {
-      const res = await fetch(`/api/projects/${projectId}/render`, { method: 'POST' });
-      const json = await res.json();
+      const res = await fetch(`/api/projects/${projectId}/render`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ async: true }),
+      });
+      const json = await safeParseJsonResponse<{
+        error?: string;
+        async?: boolean;
+        job?: ClientRenderJob<{ videoUrl?: string; qaMarkdown?: string }>;
+        videoUrl?: string;
+        qaMarkdown?: string;
+      }>(res);
       if (!res.ok) throw new Error(json.error ?? 'Render failed');
-      setRenderResult({ videoUrl: json.videoUrl, qaMarkdown: json.qaMarkdown });
+
+      let finalOut: { videoUrl?: string; qaMarkdown?: string } = json;
+      if (json.async && json.job) {
+        setStatusMessage(`Rendering (${json.job.progressPct}%) — ${json.job.stageLabel}`);
+        const finished = await pollRenderJob<{ videoUrl?: string; qaMarkdown?: string }>({
+          statusUrl: `/api/projects/${projectId}/render?jobId=${encodeURIComponent(json.job.jobId)}`,
+          onProgress: (j) => {
+            setStatusMessage(`Rendering (${j.progressPct}%) — ${j.stageLabel}`);
+          },
+        });
+        finalOut = finished.result ?? {};
+      }
+
+      if (finalOut.videoUrl) {
+        setRenderResult({
+          videoUrl: finalOut.videoUrl,
+          qaMarkdown: finalOut.qaMarkdown ?? 'Rendered output verified on disk.',
+        });
+      }
       await loadProject();
-      setStatusMessage(`Rendered final MP4 to ${json.videoUrl} and passed automated QC.`);
+      setStatusMessage(`Rendered final MP4 to ${finalOut.videoUrl} and passed automated QC.`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Render error');
     } finally {

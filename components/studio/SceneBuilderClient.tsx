@@ -10,8 +10,15 @@ import { OnyoAlapComposition } from '../../packages/remotion-engine/src/OnyoAlap
 import { ShotSceneRenderer } from '../../packages/remotion-engine/src/ShotSceneRenderer';
 import { StudioShell } from './StudioShell';
 import { FullVideoComparisonPanel } from './FullVideoComparisonPanel';
+import { ThreeDioramaViewport } from './ThreeDioramaViewport';
 
-type ShowcaseTestId = 'infographic_rank' | 'thana_character' | 'logo_bumper' | 'history_map' | 'counter_composite';
+type ShowcaseTestId =
+  | 'infographic_rank'
+  | 'thana_character'
+  | 'logo_bumper'
+  | 'history_map'
+  | 'counter_composite'
+  | 'hybrid_3d_2d';
 
 const SHOWCASE_TABS: Array<{ id: ShowcaseTestId; label: string }> = [
   { id: 'infographic_rank', label: '1. Rank Infographic' },
@@ -19,6 +26,7 @@ const SHOWCASE_TABS: Array<{ id: ShowcaseTestId; label: string }> = [
   { id: 'logo_bumper', label: '3. Logo Bumper' },
   { id: 'history_map', label: '4. History & Map' },
   { id: 'counter_composite', label: '5. Multi-Layer Dial' },
+  { id: 'hybrid_3d_2d', label: '6. 3D + 2D Hybrid Stage' },
 ];
 
 interface ComparatorPreset {
@@ -408,7 +416,7 @@ export function SceneBuilderClient({ defaultMode = 'builder' }: { defaultMode?: 
   return (
     <StudioShell
       title={defaultMode === 'animation' ? 'Remotion Motion & Camera Studio' : 'Next.js Art & Scene Builder'}
-      subtitle="All five reusable Onyo Alap artwork systems rendered directly via editable React, SVG, and Remotion components at 1280×720 30fps."
+      subtitle="Reusable Onyo Alap 2D SVG/Remotion systems alongside the Three.js 3D + 2D hybrid diorama engine across 1280×720 30fps playback."
     >
       {/* Interactive 5-Test Switcher */}
       <div className="mb-6 flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg border border-slate-200 w-fit">
@@ -426,6 +434,22 @@ export function SceneBuilderClient({ defaultMode = 'builder' }: { defaultMode?: 
         ))}
       </div>
 
+      {activeTest === 'hybrid_3d_2d' ? (
+        <section className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-semibold text-slate-900">
+                Real-Time Three.js 3D Diorama + 2D Articulated Paper Cutout Stage (00:00 – 05:00)
+              </h2>
+              <p className="text-xs text-slate-500">
+                36 continuous cinematic shots with true 3D perspective camera, shallow Optical Bokeh DOF, RoomEnvironment PBR craft textures, cast soft shadows, and articulated 2D paper cutouts.
+              </p>
+            </div>
+            <span className="text-xs font-mono text-slate-500">1280×720 · WebGL2</span>
+          </div>
+          <ThreeDioramaViewport initialTime={2.2} />
+        </section>
+      ) : (
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Live Remotion Stage */}
         <div className="xl:col-span-2 bg-white border border-slate-200 rounded-lg p-5 space-y-4">
@@ -565,6 +589,7 @@ export function SceneBuilderClient({ defaultMode = 'builder' }: { defaultMode?: 
           </div>
         </aside>
       </div>
+      )}
 
       {/* Synchronized 1-Minute Full Video Side-by-Side Comparison */}
       <div className="mt-8">
