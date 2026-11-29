@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/audio-studio/layout,_N_T_/audio-studio/page,_N_T_/audio-studio"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/5edcb97b7b50430758c9939db4a65099b80765067df729393523c2565f1bc4cf/$/audio-studio",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/audio-studio/page"
+    },
+    "isFallback": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/scene-builder/layout,_N_T_/scene-builder/page,_N_T_/scene-builder"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/8b1e1af10d34d327e68bc689e547959ef630abd8856a0473595f303f06af347a/$/scene-builder",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/scene-builder/page"
+    },
+    "isFallback": false
+  }
+}

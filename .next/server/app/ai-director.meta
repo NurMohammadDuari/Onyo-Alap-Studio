@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/ai-director/layout,_N_T_/ai-director/page,_N_T_/ai-director"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/db04ae63fa2ea03b8591178ae0d5dda72523c03ea752aaaf7de480a21f610270/$/ai-director",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/ai-director/page"
+    },
+    "isFallback": false
+  }
+}

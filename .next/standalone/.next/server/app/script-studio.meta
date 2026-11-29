@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/script-studio/layout,_N_T_/script-studio/page,_N_T_/script-studio"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/c1f7cf7fe23f0c112a4f7492aa700584df53cc5e57eff203bd0938a5364151ca/$/script-studio",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/script-studio/page"
+    },
+    "isFallback": false
+  }
+}

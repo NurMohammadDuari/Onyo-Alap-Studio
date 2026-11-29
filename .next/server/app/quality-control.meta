@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/quality-control/layout,_N_T_/quality-control/page,_N_T_/quality-control"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/aaac8b40863c217e150af8e952c34cd84aa218c70d8e03e37e36b25b4174499d/$/quality-control",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/quality-control/page"
+    },
+    "isFallback": false
+  }
+}

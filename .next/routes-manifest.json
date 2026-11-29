@@ -1,0 +1,178 @@
+{
+  "version": 3,
+  "pages404": true,
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/api/projects/[projectId]",
+      "regex": "^/api/projects/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPprojectId": "nxtPprojectId"
+      },
+      "namedRegex": "^/api/projects/(?<nxtPprojectId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/projects/[projectId]/approve",
+      "regex": "^/api/projects/([^/]+?)/approve(?:/)?$",
+      "routeKeys": {
+        "nxtPprojectId": "nxtPprojectId"
+      },
+      "namedRegex": "^/api/projects/(?<nxtPprojectId>[^/]+?)/approve(?:/)?$"
+    },
+    {
+      "page": "/api/projects/[projectId]/render",
+      "regex": "^/api/projects/([^/]+?)/render(?:/)?$",
+      "routeKeys": {
+        "nxtPprojectId": "nxtPprojectId"
+      },
+      "namedRegex": "^/api/projects/(?<nxtPprojectId>[^/]+?)/render(?:/)?$"
+    },
+    {
+      "page": "/api/reference/keyframe/[file]",
+      "regex": "^/api/reference/keyframe/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPfile": "nxtPfile"
+      },
+      "namedRegex": "^/api/reference/keyframe/(?<nxtPfile>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/projects/[projectId]/storyboard",
+      "regex": "^/projects/([^/]+?)/storyboard(?:/)?$",
+      "routeKeys": {
+        "nxtPprojectId": "nxtPprojectId"
+      },
+      "namedRegex": "^/projects/(?<nxtPprojectId>[^/]+?)/storyboard(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/ai-director",
+      "regex": "^/ai\\-director(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ai\\-director(?:/)?$"
+    },
+    {
+      "page": "/animation-studio",
+      "regex": "^/animation\\-studio(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/animation\\-studio(?:/)?$"
+    },
+    {
+      "page": "/audio-studio",
+      "regex": "^/audio\\-studio(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/audio\\-studio(?:/)?$"
+    },
+    {
+      "page": "/dashboard",
+      "regex": "^/dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard(?:/)?$"
+    },
+    {
+      "page": "/frame-explorer",
+      "regex": "^/frame\\-explorer(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/frame\\-explorer(?:/)?$"
+    },
+    {
+      "page": "/quality-control",
+      "regex": "^/quality\\-control(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/quality\\-control(?:/)?$"
+    },
+    {
+      "page": "/reference-analyzer",
+      "regex": "^/reference\\-analyzer(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/reference\\-analyzer(?:/)?$"
+    },
+    {
+      "page": "/render-stage",
+      "regex": "^/render\\-stage(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/render\\-stage(?:/)?$"
+    },
+    {
+      "page": "/rendering",
+      "regex": "^/rendering(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/rendering(?:/)?$"
+    },
+    {
+      "page": "/reports",
+      "regex": "^/reports(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/reports(?:/)?$"
+    },
+    {
+      "page": "/scene-builder",
+      "regex": "^/scene\\-builder(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/scene\\-builder(?:/)?$"
+    },
+    {
+      "page": "/script-studio",
+      "regex": "^/script\\-studio(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/script\\-studio(?:/)?$"
+    },
+    {
+      "page": "/settings",
+      "regex": "^/settings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/settings(?:/)?$"
+    },
+    {
+      "page": "/storyboard",
+      "regex": "^/storyboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/storyboard(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSuffix": ".prefetch.rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments"
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/animation-studio/layout,_N_T_/animation-studio/page,_N_T_/animation-studio"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/c18509460dfbda8fb98b1cbc92263cb30b64648cb802e94a5306ddbb3814dfc7/$/animation-studio",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/animation-studio/page"
+    },
+    "isFallback": false
+  }
+}
