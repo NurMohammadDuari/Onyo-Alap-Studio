@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Report a security vulnerability
+    url: https://github.com/NurMohammadDuari/Onyo-Alap-Studio/security/advisories/new
+    about: Please do not open a public issue for secrets, auth bypass or RCE. Use private reporting.
+  - name: ♿ Report an accessibility barrier
+    url: https://github.com/NurMohammadDuari/Onyo-Alap-Studio/issues/new?template=bug_report.yml&labels=accessibility
+    about: Use the bug form with the accessibility label, or e-mail the maintainer.
+  - name: 📖 How to use the studio
+    url: https://github.com/NurMohammadDuari/Onyo-Alap-Studio/blob/main/docs/USAGE.md
+    about: Step-by-step walkthrough of every stage, from script to final MP4.
+  - name: 💬 Questions and ideas
+    url: https://github.com/NurMohammadDuari/Onyo-Alap-Studio/discussions
+    about: Ask how something works, or float an idea before opening a feature request.

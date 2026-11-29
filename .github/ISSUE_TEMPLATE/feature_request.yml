@@ -1,0 +1,84 @@
+name: Feature request
+description: Suggest a capability, a visual improvement, or a workflow change.
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome. Please describe the *problem* before the solution —
+        it makes it much easier to find the right shape for the fix.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Who is blocked, and at which step of the pipeline?
+      placeholder: "I cannot reuse a camera rig between shots, so I rebuild it by hand every time…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should the studio do instead? Sketch the UI or the API if you can.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing workarounds, other tools, or a smaller version of the idea.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Studio UI / workflow
+        - Reference analysis
+        - Script + AI director
+        - Storyboard / approval
+        - three.js diorama (models, characters, textures)
+        - Camera and animation
+        - Grade / encode
+        - Performance
+        - Accessibility
+        - Docs / DX
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: size
+    attributes:
+      label: Rough size
+      options:
+        - Small — a tweak to an existing screen
+        - Medium — a new component or endpoint
+        - Large — a new pipeline stage or engine change
+        - Not sure
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Links, frames, or clips that show the target look or behaviour.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and discussions first.
+          required: true
+        - label: This respects the approval gate (no render without explicit human approval).
+          required: true
