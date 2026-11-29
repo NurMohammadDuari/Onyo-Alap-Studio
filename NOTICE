@@ -1,0 +1,31 @@
+# Third-party notices
+
+The [MIT license](LICENSE) covers the original source code in this repository:
+`app/`, `components/`, `lib/`, `packages/`, `scripts/`, `workers/`, `types/`,
+`hooks/`, `database/`, `docs/` and the configuration files at the root.
+
+It does **not** cover the reference and research material, which is included for
+analysis and reconstruction purposes and remains the property of its respective
+rights holders:
+
+| Path | What it is |
+| --- | --- |
+| `projects/police-reference/` | Frame sheets, audio, catalogues and analysis output derived from a third-party video |
+| `.aistudio/artifacts/` | AI Studio session artefacts, including generated media |
+| `renders_tmp/` | Intermediate render output, reference cuts and stills |
+| `public/renders/` | Rendered deliverables produced with this engine |
+
+Do not redistribute the material under those paths as your own work, and do not
+relicense it. If you are a rights holder and want something removed, open an
+issue or contact the maintainer and it will be taken down promptly.
+
+## Dependencies
+
+Runtime dependencies (`next`, `react`, `three`, `remotion`, `@google/genai`, and
+the rest of `package.json`) are distributed under their own licenses; see
+`node_modules/<package>/LICENSE` for each.
+
+## Fonts and assets
+
+Any font, texture or sound file bundled with the engine is used under its
+original license. Where a source is required, it is recorded next to the asset.

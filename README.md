@@ -202,5 +202,5 @@ npx --yes tsx --test \
 ## License
 
 [MIT](LICENSE) for the source code. Reference media under `projects/`, `renders_tmp/` and
-`.aistudio/` is third-party research material and is **not** covered by that license — see the
-notice at the bottom of the LICENSE file.
+`.aistudio/` is third-party research material and is **not** covered by that license — see
+[NOTICE](NOTICE) for the exact split.

@@ -58,7 +58,7 @@ you in the release notes unless you ask us not to.
 - Self-XSS, clickjacking on pages with no state-changing action, or reports
   produced solely by an automated scanner without a working proof of concept.
 - The third-party reference media under `projects/`, `renders_tmp/` and
-  `.aistudio/` — see the notice in [LICENSE](LICENSE).
+  `.aistudio/` — see the notice in [NOTICE](NOTICE).
 
 ## Security design notes
 

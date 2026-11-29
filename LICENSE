@@ -19,15 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party notice
-
-This repository contains reference media, frame sheets and analysis artefacts
-derived from third-party sources for research and reconstruction purposes
-(`projects/police-reference`, `.aistudio/artifacts`, `renders_tmp`). Those
-assets are NOT covered by the MIT license above and remain the property of
-their respective rights holders. The MIT license applies to the original
-source code in `app/`, `components/`, `lib/`, `packages/`, `scripts/`,
-`workers/` and `types/`.
