@@ -1,0 +1,200 @@
+{
+  "videoId": "ukgbxNHllMY",
+  "segment": "00:00.000 - 01:00.000",
+  "fps": 30,
+  "totalFramesExtracted": 1800,
+  "framesDirectory": "projects/police-reference/30fps-frames",
+  "framePattern": "frame_00000001.png .. frame_00001800.png",
+  "analysisComplete": true,
+  "shotsCount": 14,
+  "shots": [
+    {
+      "shotId": "SHOT_001",
+      "sceneKey": "1min_01",
+      "startTime": 0.0,
+      "endTime": 3.767,
+      "firstFrame": 1,
+      "lastFrame": 113,
+      "camera": "Front-level diorama push/pull from horizon burst to full Thana + flagpole",
+      "keyVisualBeats": [
+        "0.0s: Warm radial horizon glow, clouds above, flat collapsed diorama strip",
+        "0.5-1.5s: 3D hinged perspective rise of white pillars and dark-grey masonry plinth",
+        "2.0s: Upright 3-arch colonial Thana with green 'থানা' sign, Krishnachura red blossoms left, green tree right, 7-blade spiky agave bush",
+        "3.0s: Pullback reveals tall silver flagpole with red-green Bangladesh flag left + Civilian & Senior Inspector chatting on verandah"
+      ]
+    },
+    {
+      "shotId": "SHOT_002",
+      "sceneKey": "1min_02",
+      "startTime": 3.767,
+      "endTime": 9.233,
+      "firstFrame": 113,
+      "lastFrame": 277,
+      "camera": "Verandah medium two-shot framed by left ivory pillar and right wooden table",
+      "keyVisualBeats": [
+        "Left foreground soft-focus ivory pillar over wooden cork noticeboard with 6 blurred sheets",
+        "Center background blurred green double doors with two brass/gold knobs; right barred shuttered window",
+        "Civilian left in light-mint collared shirt + dark navy trousers holding white paper slip",
+        "Senior Inspector right (no hat on head, navy beret held down in back left hand) holding white saucer + red-rimmed teacup at chest height with rising steam"
+      ]
+    },
+    {
+      "shotId": "SHOT_003",
+      "sceneKey": "1min_03",
+      "startTime": 9.233,
+      "endTime": 12.933,
+      "firstFrame": 277,
+      "lastFrame": 388,
+      "camera": "Elevated 3/4 oblique wide shot zooming gently onto courtyard road as Police Jeep arrives",
+      "keyVisualBeats": [
+        "9.3s: Oblique tabletop showing warm wood desk margin on right, Bangladesh flag left, Constable guard far bottom-right",
+        "9.5-11.5s: 2.5D boxy royal-blue Police Jeep with red/blue roof lightbar, white hood stripe, red+white side belt ('পুলিশ') rolls left-to-right and brakes center-right"
+      ]
+    },
+    {
+      "shotId": "SHOT_004",
+      "sceneKey": "1min_04",
+      "startTime": 12.933,
+      "endTime": 14.5,
+      "firstFrame": 388,
+      "lastFrame": 435,
+      "camera": "Macro low-angle floor level beneath jeep running board",
+      "keyVisualBeats": [
+        "Giant out-of-focus front black tire filling left margin, blue chassis across top, blurred rear wheel right",
+        "13.0-13.8s: Khaki trouser legs and crisp white-rimmed black leather boots stepping down mid-air",
+        "14.0s: Front boot lands firmly on tan paper floor casting soft contact shadow"
+      ]
+    },
+    {
+      "shotId": "SHOT_005",
+      "sceneKey": "1min_05",
+      "startTime": 14.5,
+      "endTime": 16.0,
+      "firstFrame": 435,
+      "lastFrame": 480,
+      "camera": "Macro lateral pan across royal-blue jeep side door seam",
+      "keyVisualBeats": [
+        "15.0s: Tight close-up on royal-blue cardstock jeep doors with vertical dark seam, blurred top window cyan edge, crimson stripe over white horizontal belt, subtle paper scratches, and khaki edge blur left"
+      ]
+    },
+    {
+      "shotId": "SHOT_006",
+      "sceneKey": "1min_06",
+      "startTime": 16.0,
+      "endTime": 21.267,
+      "firstFrame": 480,
+      "lastFrame": 638,
+      "camera": "Elevated 3/4 view over foreground blurred jeep nose toward verandah steps",
+      "keyVisualBeats": [
+        "16.0s: Young ASP in peaked cap emerges from behind blurred blue jeep nose bottom-right; Senior Inspector wears navy beret on verandah beside Civilian & tea table",
+        "17.0-20.0s: Young ASP walks left across tiled courtyard and stops facing steps"
+      ]
+    },
+    {
+      "shotId": "SHOT_007",
+      "sceneKey": "1min_07",
+      "startTime": 21.267,
+      "endTime": 22.05,
+      "firstFrame": 638,
+      "lastFrame": 661,
+      "camera": "Shallow-DOF extreme close-up profile on Civilian Visitor",
+      "keyVisualBeats": [
+        "21.5s: Civilian looking right with cheek stubble, mint shirt pocket; blurred cream pillar left, vertical dark window bars behind, blurred noticeboard with white sheets right"
+      ]
+    },
+    {
+      "shotId": "SHOT_008",
+      "sceneKey": "1min_08",
+      "startTime": 22.05,
+      "endTime": 23.233,
+      "firstFrame": 661,
+      "lastFrame": 697,
+      "camera": "Shallow-DOF extreme close-up profile on Senior Inspector",
+      "keyVisualBeats": [
+        "22.5s: Senior Inspector looking right in dark navy beret, neat mustache, blue collar, silver chest tag, green shoulder shield; blurred noticeboard left, blurred green double doors right"
+      ]
+    },
+    {
+      "shotId": "SHOT_009",
+      "sceneKey": "1min_09",
+      "startTime": 23.233,
+      "endTime": 27.5,
+      "firstFrame": 697,
+      "lastFrame": 825,
+      "camera": "Verandah side standoff shifting to sharp ground-level salute facing profile",
+      "keyVisualBeats": [
+        "23.2-24.8s: Civilian & Senior Inspector up on verandah left; blurred Young ASP foreground right with table behind",
+        "25.0-27.5s: Senior Inspector down on tiled courtyard floor facing Young ASP; Civilian blurred back on verandah; Senior Inspector raises crisp right-hand salute"
+      ]
+    },
+    {
+      "shotId": "SHOT_010",
+      "sceneKey": "1min_10",
+      "startTime": 27.5,
+      "endTime": 37.8,
+      "firstFrame": 825,
+      "lastFrame": 1134,
+      "camera": "Wide pullback revealing balance seesaw fulcrum, followed by slow push-in (33-37s)",
+      "keyVisualBeats": [
+        "28.0-29.4s: Both officers stand on cream wooden balance beam over centered triangular wooden fulcrum; 'থানা' sign bottom edge visible top",
+        "29.5-37.8s: Twin crisp white tags '৯ম গ্রেড' & '৯ম গ্রেড' descend on vertical crimson strings above their heads while seesaw gently tilts and camera slowly pushes in"
+      ]
+    },
+    {
+      "shotId": "SHOT_011",
+      "sceneKey": "1min_11",
+      "startTime": 37.8,
+      "endTime": 40.7,
+      "firstFrame": 1134,
+      "lastFrame": 1221,
+      "camera": "Oblique pop-up confusion '?' shot pulling back to full tabletop aerial diorama",
+      "keyVisualBeats": [
+        "38.0s: Black monitor ('?' in red circle) on verandah + white folding '?' card popping upright center-left beside officers",
+        "39.0-40.5s: Full tabletop diorama on walnut desk & green cutting mat: Thana, 'থানা' sign, flag, agave, parked blue jeep with opened roof hatch '?' and white '?' tent cards"
+      ]
+    },
+    {
+      "shotId": "SHOT_012",
+      "sceneKey": "1min_12",
+      "startTime": 40.7,
+      "endTime": 47.0,
+      "firstFrame": 1221,
+      "lastFrame": 1410,
+      "camera": "Slow lateral pan right from Thana gate guard to vertical Constable epaulette stand",
+      "keyVisualBeats": [
+        "41.0-43.5s: Constable with slung rifle between white gate pillars & black iron gate left; jeep behind pillar; blurred rank tower column center; blurred yellow pencil & red cap right",
+        "42.5-46.5s: Cream vertical stand rotates face-on showing plain royal-blue strap with white snap button and right-side slot track; camera glides right centering the stand"
+      ]
+    },
+    {
+      "shotId": "SHOT_013",
+      "sceneKey": "1min_13",
+      "startTime": 47.0,
+      "endTime": 55.6,
+      "firstFrame": 1410,
+      "lastFrame": 1668,
+      "camera": "Macro studio reveal of SP stand + 20-year dial, then zoom-in after 2nd star upgrade",
+      "keyVisualBeats": [
+        "47.0s: Right stand shows WHITE hanging 'এসপি' card on red string above SP epaulette (Shapla + 1 star); left gate pillar foreground bottom-left",
+        "48.2-50.8s: Large dashed-stitch cream dial unfolds left ('২০' oval, gold-ring officer bust portrait, 24 radial ticks, 'চাকরির বছর')",
+        "51.0s: Epaulette upgrades cleanly from Shapla + 1 star -> Shapla + 2 stars",
+        "51.8-55.6s: Blue pentagonal digital counter ('0000000') pops up right as camera zooms smoothly closer"
+      ]
+    },
+    {
+      "shotId": "SHOT_014",
+      "sceneKey": "1min_14",
+      "startTime": 55.6,
+      "endTime": 60.0,
+      "firstFrame": 1668,
+      "lastFrame": 1800,
+      "camera": "Royal cobalt backdrop fold-up -> low sweep on plinth -> slide/pullback 4-tile reveal",
+      "keyVisualBeats": [
+        "55.6-56.7s: Royal cobalt backboard with white L brackets and pale sky base folds open above white floor & tan rectangular plinth",
+        "57.0s: Close low angle onto 3D tan paper plinth block and left white L mark",
+        "58.0s: Horizontal track + perforated blue-red envelope right; white crimson-edged square cards 'চেনা' & 'জিনিসের' slide into place",
+        "58.8-60.0s: Pullback reveals all 4 square cards side-by-side: 'চেনা' | 'জিনিসের' | 'অচেনা' | 'দিক'"
+      ]
+    }
+  ]
+}
