@@ -9,6 +9,7 @@ Everything generated for the Bangladesh Police ranks episode.
 | `storyboard/shots/` | Individual stills s01–s36 |
 | `videos/01_image_card_paper_craft_1min.mp4` | 1-minute Three.js cut using storyboard stills as paper cards, with narration |
 | `videos/02_full_3d_from_scratch_1min.mp4` | 1-minute fully modeled Three.js version (low-poly), narration + Bengali subtitles |
+| `videos/03_tabletop_diorama_3d_1min.mp4` | 1-minute tabletop-diorama Three.js rebuild matching the reference shot by shot, repo narration, no burned-in subtitles |
 | `threejs-diorama-scene/` | Source for the tabletop-diorama rebuild matching the reference frame by frame (`index.html`, `scene.js`, `world.js`, `people.js`, `tex.js`, render scripts) |
 | `reference-analysis/` | Contact sheets from analysing the reference video |
 | `dev-checks/` | Test frames used while tuning |
