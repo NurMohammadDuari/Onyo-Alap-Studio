@@ -10,6 +10,7 @@ Everything generated for the Bangladesh Police ranks episode.
 | `videos/01_image_card_paper_craft_1min.mp4` | 1-minute Three.js cut using storyboard stills as paper cards, with narration |
 | `videos/02_full_3d_from_scratch_1min.mp4` | 1-minute fully modeled Three.js version (low-poly), narration + Bengali subtitles |
 | `videos/03_tabletop_diorama_3d_1min.mp4` | 1-minute tabletop-diorama Three.js rebuild matching the reference shot by shot, repo narration, no burned-in subtitles |
+| `videos/04_diorama_2d_cutout_characters_1min.mp4` | **Latest:** 1-minute diorama with all characters and props as flat 2D paper cut-outs, repo narration |
 | `threejs-diorama-scene/` | Source for the tabletop-diorama rebuild matching the reference frame by frame (`index.html`, `scene.js`, `world.js`, `people.js`, `tex.js`, render scripts) |
 | `threejs-diorama-2d-cutouts/` | Latest version: same diorama set, but all characters and props (people, jeep, trees, agave, tea cup) are flat 2D paper cut-outs with die-cut white edges, turned toward camera |
 | `reference-analysis/` | Contact sheets from analysing the reference video |
