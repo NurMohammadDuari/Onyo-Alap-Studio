@@ -1,0 +1,22 @@
+# Lovable output — Onno Alap (অন্য আলাপ)
+
+Everything generated for the Bangladesh Police ranks episode.
+
+| Folder | What's inside |
+|---|---|
+| `characters/` | 10 paper-craft character sheets (visitor, veteran inspector, young ASP, gate constable, senior SP, Roman comes stabuli, Constable Shahjahan 1971, naik, ASI, show host) |
+| `storyboard/onno_alap_storyboard.png` | Full captioned 36-shot storyboard (0:00–5:00), Bengali titles + timecodes |
+| `storyboard/shots/` | Individual stills s01–s36 |
+| `videos/01_image_card_paper_craft_1min.mp4` | 1-minute Three.js cut using storyboard stills as paper cards, with narration |
+| `videos/02_full_3d_from_scratch_1min.mp4` | 1-minute fully modeled Three.js version (low-poly), narration + Bengali subtitles |
+| `threejs-diorama-scene/` | Source for the tabletop-diorama rebuild matching the reference frame by frame (`index.html`, `scene.js`, `world.js`, `people.js`, `tex.js`, render scripts) |
+| `reference-analysis/` | Contact sheets from analysing the reference video |
+| `dev-checks/` | Test frames used while tuning |
+| `narration.txt` | Script narration used for subtitles |
+
+## Render the diorama scene
+```
+cd threejs-diorama-scene && npm install
+bash all.sh   # renders 1800 frames (8 workers) and muxes projects/police-reference/audio/reference_1min.m4a
+```
+Note: shot 20 in the script says "6 out of 10" but 130,304 / 695,062 ≈ 19%.
