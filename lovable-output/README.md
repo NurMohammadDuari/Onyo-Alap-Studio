@@ -11,6 +11,7 @@ Everything generated for the Bangladesh Police ranks episode.
 | `videos/02_full_3d_from_scratch_1min.mp4` | 1-minute fully modeled Three.js version (low-poly), narration + Bengali subtitles |
 | `videos/03_tabletop_diorama_3d_1min.mp4` | 1-minute tabletop-diorama Three.js rebuild matching the reference shot by shot, repo narration, no burned-in subtitles |
 | `threejs-diorama-scene/` | Source for the tabletop-diorama rebuild matching the reference frame by frame (`index.html`, `scene.js`, `world.js`, `people.js`, `tex.js`, render scripts) |
+| `threejs-diorama-2d-cutouts/` | Latest version: same diorama set, but all characters and props (people, jeep, trees, agave, tea cup) are flat 2D paper cut-outs with die-cut white edges, turned toward camera |
 | `reference-analysis/` | Contact sheets from analysing the reference video |
 | `dev-checks/` | Test frames used while tuning |
 | `narration.txt` | Script narration used for subtitles |
